@@ -19,10 +19,12 @@ RockSmithDLC/
 ## 🛠️ 工作流程
 
 1. **準備素材**：把原曲 MP3、吉他譜（Guitar Pro / PDF）放進 `Projects/<SongName>/source/`
-2. **EOF 製譜**：用 [EOF (Editor on Fire)](https://github.com/raynebc/eof) 開啟 MP3，對照譜面製作音符圖譜，存成 `.eof` 專案
-3. **匯出 RS2014 XML**：EOF 內建 Rocksmith 2014 匯出功能，產生 arrangement XML
-4. **RocksmithToolkitGUI 封裝**：用 [RocksmithToolkitGUI](https://github.com/rscustom/rocksmith-custom-song-toolkit) 匯入 XML、設定專輯封面、音訊轉檔（wem），打包成 `.psarc`
+2. **EOF 製譜**：用 EOF 開啟 MP3，對照譜面製作音符圖譜，存成 `.eof` 專案（Quick Save 會自動匯出 Rocksmith XML）
+3. **封面圖處理**：裁切成 512x512 正方形
+4. **RocksmithToolkitGUI 封裝**：匯入 XML、設定歌曲資訊、封面圖、音訊轉檔（wem），打包成 `.psarc`
 5. **測試**：將 `.psarc` 放入 Rocksmith 2014 DLC 資料夾測試遊玩
+
+📖 **完整詳細步驟（含所有踩過的坑）看這份：[Tools/CDLC-Workflow-Guide.md](Tools/CDLC-Workflow-Guide.md)**
 
 ## ⚠️ 版權注意事項
 
@@ -31,5 +33,6 @@ RockSmithDLC/
 
 ## 🔧 使用工具
 
-- [EOF (Editor on Fire)](https://github.com/raynebc/eof) — 音符圖譜編輯器
+- [EOF (Editor on Fire)](https://ignition4.customsforge.com/eof) — 音符圖譜編輯器
 - [RocksmithToolkitGUI](https://github.com/rscustom/rocksmith-custom-song-toolkit) — DLC 封裝工具
+- [Audiokinetic Wwise 2013.2.x](https://ignition4.customsforge.com/tools/wwise) — 音訊轉檔（RocksmithToolkitGUI 必要相依套件，**限定此舊版**）

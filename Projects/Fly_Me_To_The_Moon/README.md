@@ -10,12 +10,18 @@
 
 ## 進度
 
-- [ ] EOF 對譜 / 製作音符圖譜 (`.eof`)
-- [ ] 調弦設定
-- [ ] 匯出 RS2014 arrangement XML
-- [ ] RocksmithToolkitGUI 封裝 `.psarc`
-- [ ] 遊戲內測試
+- [x] EOF 對譜 / 製作音符圖譜 (`.eof`)
+- [x] 調弦設定
+- [x] 匯出 RS2014 arrangement XML
+- [x] RocksmithToolkitGUI 封裝 `.psarc`
+- [x] 遊戲內測試（顯示正常，尚未實際彈奏驗證判定準確度）
 
 ## 備註
 
-（調弦、分軌、已知問題等可記錄於此）
+- 調弦：Standard (E A D G B E)
+- 編制：Guitar - Lead
+- Artist / Album 標示為 `Bart Howard`（原曲作曲家）/ `Fly Me To The Moon`
+- Version: 1
+- 段落：Intro / Verse / Chorus / Solo / Outro / Ambient，共 6 個 RS phrase
+- 只做了 Lead 吉他編制，沒有 Bass / Vocals（舊專案 `D:\Saitor\GuitarPro\CDLC\Fly_Me_To_The_Moon\Frank-Sinatra_Fly-Me-To-The-Moon_v1_RS2014_Pc` 有現成的 Bass/Vocals arrangement XML，之後想補的話可以參考）
+- 完整製作流程見 [Tools/CDLC-Workflow-Guide.md](../../Tools/CDLC-Workflow-Guide.md)
