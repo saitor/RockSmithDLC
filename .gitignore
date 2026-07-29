@@ -1,0 +1,34 @@
+# ===== Rocksmith 2014 DLC 編輯環境 .gitignore =====
+
+# 編譯 / 打包輸出 (RocksmithToolkitGUI 產出的 DLC 檔)
+Output/
+*.psarc
+
+# 音訊原始檔 (版權 + 體積考量，僅本地保存，不進版控)
+*.mp3
+*.wav
+*.flac
+*.wem
+*.ogg
+
+# 樂譜 / 曲譜參考檔 (版權考量，僅本地保存)
+*.gp
+*.gp3
+*.gp4
+*.gp5
+*.gpx
+*.pdf
+
+# EOF (Editor on Fire) 暫存檔
+*.eof.bak
+*.undo
+
+# RocksmithToolkitGUI 暫存 / 快取
+*.tmp
+*.bak
+*_RS2/
+
+# 系統雜項
+Thumbs.db
+.DS_Store
+desktop.ini
