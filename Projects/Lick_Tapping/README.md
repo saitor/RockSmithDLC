@@ -24,4 +24,4 @@ Tapping 練習樂句，F5 → G5 → A5 走向，128 BPM。
 - 封面圖沿用個人 lick 系列識別圖（`cover_512.jpg`）
 - Artist/Album 標示為 `Practice` / `Licks`，Version 1
 - 只有 17 個音符、長度約 6~7 秒，封裝時因為太短觸發過 Showlights 產生的 bug，勾選 `Default Showlights` 解決（詳見 [Tools/CDLC-Workflow-Guide.md](../../Tools/CDLC-Workflow-Guide.md)）
-- 段落：4 個 `riff` + 結尾 `noguitar`，共 5 個 section
+- 段落：原本切 4 個 `riff`，因為太短導致 DDC 難度分級過少、遊戲內 Riff Repeater 調難度會崩潰，已改成 2 個 `riff` + 2 個 `noguitar`，效果**待實測確認**（詳見工作流程文件的第 10 點已知問題）

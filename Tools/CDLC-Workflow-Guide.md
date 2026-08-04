@@ -175,3 +175,8 @@ C:\Program Files (x86)\Steam\steamapps\common\Rocksmith2014\dlc\
 7. **太短的曲子/樂句（< 10 秒）封裝會噴 Showlights 的 Index 錯誤**，勾選 `Default Showlights` 解決
 8. **Guitar Pro 匯入不會帶推弦 (bend) / 顫音 (vibrato) 等技巧效果**，只有音高跟搥/勾弦，需要在 EOF `Note → Pro Guitar` 選單手動補（`Ctrl+B` 推弦、`Shift+V` 顫音、`Ctrl+T` 點弦）
 9. **EOF 的 Song Folder 如果設定指到 git repo 裡，會把整包工作檔案（wem/wav/xml等）直接生在 repo 資料夾裡**，記得只挑 `.eof`（改個好記的檔名）跟需要的封面圖複製到專案根目錄保留，其餘巢狀工作資料夾用 `.gitignore` 排除，不要整包進版控
+10. **超短樂句（幾秒鐘）切太多個 RS section/phrase，會讓 DDC 產生的難度分級數過少（`maxDifficulty` 卡在很低），遊戲內 Riff Repeater 難度滑桿會拉不上去、內容被過度簡化，甚至調滑桿時直接崩潰**
+    - 判斷方式：封裝後打開 `PART REAL_GUITAR_RS2.xml`，看 `<phrases>` 裡每個 `phrase` 的 `maxDifficulty` 數值，太低（例如全部卡在 2）就是徵兆
+    - 嘗試解法：**減少 RS section/phrase 的數量**，樂句別切太細（例如 7 秒的曲子切 4 段、每段才 2 秒就太密集了）。要移除已標記的段落，可以在該拍點重新 `Shift+S`，選 `No Guitar` 且**不勾** `Also add as RS phrase`，會蓋掉原本的段落
+    - ⚠️ 這個「用 No Guitar 蓋掉」的做法**不一定每次都乾淨移除底層 phrase**，實測有時候標記的那個時間點的 phrase iteration 還是留著，要重新匯出 XML 檢查 `<phraseIterations>` 的實際時間點確認
+    - 目前結論：**還在測試階段，尚未完全確認根治方法**，太短的練習樂句（幾秒鐘等級）建議整首只放 1 個 RS section，盡量避免切成多段
