@@ -27,6 +27,15 @@ Output/
 *.tmp
 *.bak
 *_RS2/
+*_RS2014.dlc.xml
+cst_showlights.xml
+PART REAL_GUITAR_RS2.xml
+song.ini
+notes.mid
+
+# EOF/RocksmithToolkitGUI 若直接把工作資料夾生在 repo 裡（例如 EOF 的 Song Folder
+# 設定指到這裡），這種巢狀工作資料夾整包不進版控，只手動複製需要的 .eof 出來
+Projects/*/*/
 
 # 系統雜項
 Thumbs.db

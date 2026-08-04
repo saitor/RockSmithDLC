@@ -121,6 +121,7 @@ $final.Save("輸出路徑.jpg", [System.Drawing.Imaging.ImageFormat]::Jpeg)
 | **Album** | **必填**，沒有特定專輯可填 `Single` 或直接填歌名 |
 | Artist Sort / Song Title Sort / Album Sort | 排序用，建議跟對應欄位保持一致（例如 Artist Sort 要跟 Artist 是同一個人，別搞混） |
 | **Version** | **必填**，第一次封裝填 `1` |
+| **Year** | **必填**，要填合理的西元年份（例如 `2026`），留空或格式不對會噴 `Invalid Year` 錯誤 |
 | DLC Key / Package AppID | 通常自動帶好（248750 是 Rocksmith 2014 的 AppID），不用改 |
 
 ### 3. Arrangements
@@ -138,9 +139,10 @@ $final.Save("輸出路徑.jpg", [System.Drawing.Imaging.ImageFormat]::Jpeg)
 ### 6. Generate
 
 點 `Generate`：
-- 若跳出 **「Album is missing」** 之類警告 → 回去補該欄位
-- 若跳出 **「Could not find Audiokinetic Wwise installation」** → 檢查 Wwise 2013.2.x 是否已安裝並重啟
+- 若跳出 **「Album is missing」/「Invalid Year」** 之類警告 → 回去補該欄位（Album、Version、**Year** 都是必填，Year 沒填或格式錯會擋在這關）
+- 若跳出 **「Could not find Audiokinetic Wwise installation」** → 檢查 `Configuration` 分頁的 `Wwise Path` 有沒有指到 `WwiseCLI.exe`（通常在 `C:\Program Files (x86)\Audiokinetic\Wwise v2013.2.10 build 4884\Authoring\Win32\Release\bin\WwiseCLI.exe`），沒設定或裝完沒重啟都會噴這個
 - 若跳出 **「song information has been changed... update Arrangement Identification?」** → 選 **Yes**（降低遊戲內當機風險，新專案選 Yes 沒有壞處）
+- 若跳出 **`Index was out of range` / `AdjustShowlights` 相關的錯誤** → 這是 Toolkit 的已知 bug，**歌曲/樂句太短（少於約 10 秒）**時，自動產生 Showlights（燈光秀）的演算法會出錯。解法：勾選 `Arrangements` 清單下方的 **`Default Showlights`** 核取方塊，改用簡化版燈光秀繞過這個 bug
 
 成功後會在專案資料夾產生：
 ```
@@ -168,5 +170,8 @@ C:\Program Files (x86)\Steam\steamapps\common\Rocksmith2014\dlc\
 2. **不切換到 `PART REAL_GUITAR` 音軌，Rocksmith 相關功能全部是灰的**
 3. **RS phrase 要從 `Beat` 選單新增，不是 `Track` 選單**
 4. **不需要手動做多套難度**，DDC 自動處理
-5. **Wwise 一定要裝 2013.2.x 舊版**，新版不相容
-6. **Album、Version 是封裝時的必填欄位**，忘了填會擋在 Generate 那關
+5. **Wwise 一定要裝 2013.2.x 舊版**，新版不相容，裝完記得重啟、並在 Toolkit 的 `Configuration` 分頁設定 `Wwise Path`
+6. **Album、Version、Year 是封裝時的必填欄位**，忘了填會擋在 Generate 那關
+7. **太短的曲子/樂句（< 10 秒）封裝會噴 Showlights 的 Index 錯誤**，勾選 `Default Showlights` 解決
+8. **Guitar Pro 匯入不會帶推弦 (bend) / 顫音 (vibrato) 等技巧效果**，只有音高跟搥/勾弦，需要在 EOF `Note → Pro Guitar` 選單手動補（`Ctrl+B` 推弦、`Shift+V` 顫音、`Ctrl+T` 點弦）
+9. **EOF 的 Song Folder 如果設定指到 git repo 裡，會把整包工作檔案（wem/wav/xml等）直接生在 repo 資料夾裡**，記得只挑 `.eof`（改個好記的檔名）跟需要的封面圖複製到專案根目錄保留，其餘巢狀工作資料夾用 `.gitignore` 排除，不要整包進版控
