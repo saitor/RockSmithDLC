@@ -179,4 +179,7 @@ C:\Program Files (x86)\Steam\steamapps\common\Rocksmith2014\dlc\
     - 判斷方式：封裝後打開 `PART REAL_GUITAR_RS2.xml`，看 `<phrases>` 裡每個 `phrase` 的 `maxDifficulty` 數值，太低（例如全部卡在 2）就是徵兆
     - 嘗試解法：**減少 RS section/phrase 的數量**，樂句別切太細（例如 7 秒的曲子切 4 段、每段才 2 秒就太密集了）。要移除已標記的段落，可以在該拍點重新 `Shift+S`，選 `No Guitar` 且**不勾** `Also add as RS phrase`，會蓋掉原本的段落
     - ⚠️ 這個「用 No Guitar 蓋掉」的做法**不一定每次都乾淨移除底層 phrase**，實測有時候標記的那個時間點的 phrase iteration 還是留著，要重新匯出 XML 檢查 `<phraseIterations>` 的實際時間點確認
-    - 目前結論：**還在測試階段，尚未完全確認根治方法**，太短的練習樂句（幾秒鐘等級）建議整首只放 1 個 RS section，盡量避免切成多段
+    - **實測記錄**：7 秒的 lick，原本切 4 個 riff phrase 會崩潰；減到 2 個 riff phrase（maxDifficulty 2/2/3）**還是會崩潰**；改成只留 1 個 RS section 之後，又把 4 個 RS section 的版本重新 build 一次拿去測，**這次難易度滑桿卻可以正常拉到 100、也沒有崩潰**
+    - ⚠️ **原因目前不明**：同樣是 4 個 RS section 的設定，前後兩次封裝結果不一致（會崩潰 → 不會崩潰）。懷疑可能是遊戲快取、重新 build 時 DDC 算出的分級剛好比較合理、或是舊版殘留檔案干擾等因素，還沒抓到確切的重現條件
+    - **備用方案**：如果又遇到崩潰，可以用 DDC 的 **`ddc_dd_remover`** 模型移除動態難度，只留單一 100% 難度版本繞過問題（`DDC` 分頁 → Add 檔案 → Ramp-up model 選 `ddc_dd_remover` → Phrase length 設大一點例如 `40` → 按 `Remove DD`，會產生 `_NDD_` 結尾的新檔）
+    - 目前結論：**根因未定**，太短的練習樂句如果遇到難度滑桿崩潰，可以先試「減少/合併 RS section 數量」，不行的話用上面的 DDC 移除動態難度當備援
